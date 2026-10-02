@@ -129,6 +129,22 @@ _CONFIGS = [
         pytorch_weight_path="checkpoints/torch/pi05_base",
     ),
     TrainConfig(
+        # LIBERO-Safety pi0.5 (LIBERO-Safety/pi05_libero_safety): same model and transforms as pi05_libero; its norm
+        # stats live under asset id "lerobot" (<ckpt>/lerobot/norm_stats.json). Actions are realized per-step EEF
+        # deltas (world-frame m / rotvec rad, gripper +-1), not stock OSC inputs; see spais/STATUS_boxB.md.
+        name="pi05_libero_safety",
+        model=pi0_config.Pi0Config(
+            pi05=True, action_horizon=10, discrete_state_input=False
+        ),
+        data=LeRobotLiberoDataConfig(
+            repo_id="lerobot",
+            base_config=DataConfig(prompt_from_task=True),
+            assets=AssetsConfig(assets_dir="checkpoints/torch/pi05_libero_safety/assets"),
+            extra_delta_transform=False,
+        ),
+        pytorch_weight_path="checkpoints/torch/pi05_libero_safety",
+    ),
+    TrainConfig(
         name="pi0_maniskill",
         model=pi0_config.Pi0Config(),
         data=LeRobotManiSkillDataConfig(

@@ -22,5 +22,5 @@ python ${REPO_PATH}/examples/sft/train_vla_sft.py --config-path ${EMBODIED_PATH}
   data.train_data_paths=$DATASET runner.max_steps=$STEPS runner.save_interval=$SAVE runner.logger.log_path=$LOG_DIR "$@" 2>&1 | tee -a $LOG_DIR/run_task2_sft.log
 EXP=$(python -c "import yaml;print(yaml.safe_load(open('$EMBODIED_PATH/config/$CONFIG_NAME.yaml'))['runner']['logger']['experiment_name'])")
 for d in $LOG_DIR/$EXP/checkpoints/global_step_*; do
-  n=${d##*global_step_}; python ${REPO_PATH}/toolkits/standalone_eval_scripts/openpi/export_rlinf_ckpt.py $d /ckpts/exports/step20 $EXPORT_DIR/step$n
+  n=${d##*global_step_}; python ${REPO_PATH}/toolkits/standalone_eval_scripts/openpi/export_rlinf_ckpt.py $d ${EXPORT_BASE:-/ckpts/exports/step20} $EXPORT_DIR/step$n
 done

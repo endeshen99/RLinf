@@ -10,6 +10,6 @@ sd = torch.load(path, map_location="cpu"); sd = sd.get("model", sd) if isinstanc
 sd = {k: (v.contiguous() if torch.is_tensor(v) else v) for k, v in sd.items() if torch.is_tensor(v)}
 os.makedirs(out, exist_ok=True); st.save_file(sd, os.path.join(out, "model.safetensors"))
 for f in ("config.json",): shutil.copy(os.path.join(base, f), out)
-for d in ("assets", "physical-intelligence"):
+for d in ("assets", "physical-intelligence", "lerobot"):   # lerobot: LIBERO-Safety asset id
     if os.path.isdir(os.path.join(base, d)) and not os.path.exists(os.path.join(out, d)): shutil.copytree(os.path.join(base, d), os.path.join(out, d))
 print(f"exported {len(sd)} tensors from {path} -> {out}")

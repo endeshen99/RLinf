@@ -103,6 +103,9 @@ class SFTRunner:
                     run_time_exceeded=False,
                 )
 
+                save_steps = self.cfg.runner.get("save_steps", None)  # optional explicit list replaces save_interval
+                if save_steps:
+                    save_model = self.global_step in set(save_steps) or self.global_step == self.max_steps
                 if save_model:
                     self._save_checkpoint()
 
